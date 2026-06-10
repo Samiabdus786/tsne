@@ -76,9 +76,15 @@ def run_tsne(perplexity, n_iter, n_components_tsne, n_clusters, random_state):
     scaler = StandardScaler()
     scaled = scaler.fit_transform(features)
 
-    tsne = TSNE(n_components=n_components_tsne, perplexity=perplexity,
-                n_iter=n_iter, random_state=random_state, learning_rate='auto',
-                init='pca')
+    
+    tsne = TSNE(
+    n_components=n_components_tsne,
+    perplexity=perplexity,
+    max_iter=n_iter,
+    random_state=random_state,
+    learning_rate='auto',
+    init='pca'
+              )
     tsne_result = tsne.fit_transform(scaled)
 
     km = KMeans(n_clusters=n_clusters, random_state=42, n_init=10)
